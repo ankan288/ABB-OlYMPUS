@@ -16,7 +16,11 @@ export default function AnomalyFeed({ anomalies }) {
           <div key={a.id} className={`a-item sev-${a.sev}`}>
             <span className="a-sev">{a.sev.toUpperCase()}</span>
             <div>
-              <div className="a-text" dangerouslySetInnerHTML={{__html: a.text}}/>
+              <div className="a-text">
+                {a.text.split(/<b>(.*?)<\/b>/g).map((part, index) =>
+                  index % 2 ? <strong key={index}>{part}</strong> : part
+                )}
+              </div>
               <div className="a-meta">{a.time} · {a.agent}</div>
             </div>
           </div>
