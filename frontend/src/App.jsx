@@ -5,9 +5,11 @@ import Sidebar           from './components/Sidebar';
 import MetricCards       from './components/MetricCards';
 import CPUChart          from './components/CPUChart';
 import RAMChart          from './components/RAMChart';
-import DependencyMap     from './components/DependencyMap';
+import { lazy, Suspense } from 'react';
 import AnomalyFeed       from './components/AnomalyFeed';
 import AIInsights        from './components/AIInsights';
+
+const DependencyMap = lazy(() => import('./components/DependencyMap'));
 
 export default function App() {
   const { pods, anomalies, insights, net, pvc, anomCount, avgCpu, avgMem } = useMetrics();
@@ -53,7 +55,9 @@ export default function App() {
                 <span className="ch-title">Pod Dependency Map (Scikit-learn)</span>
                 <span className="badge b-dep">AI MAPPED</span>
               </div>
-              <DependencyMap/>
+              <Suspense fallback={<div role="status" style={{ minHeight: 200 }}>Loading dependencies…</div>}>
+                <DependencyMap/>
+              </Suspense>
               <div className="dep-legend">
                 <span><span className="ld ld-net"/>Network</span>
                 <span><span className="ld ld-pvc"/>Shared PVC</span>
