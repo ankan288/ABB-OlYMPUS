@@ -243,3 +243,35 @@ body {
   box-shadow: 0 8px 32px rgba(0,0,0,0.5);
 }
 .toast.show { opacity: 1; }
+
+
+/* Preserve keyboard focus and reserve the scrollbar during navigation. */
+html { scrollbar-gutter: stable; }
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: 3px solid #38bdf8;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes enter-view { from { opacity: .72; } to { opacity: 1; } }
+  main, [role="main"] { animation: enter-view 160ms ease-out; }
+}
+@media (max-width: 640px) {
+  input:not([type="checkbox"]):not([type="radio"]), textarea, select { font-size: 16px; }
+  main { min-width: 0; overflow-wrap: anywhere; }
+}
+
+@media (max-width: 1050px) {
+  .metric-grid { grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); }
+  .charts-row, .bottom-row { grid-template-columns: minmax(0, 1fr); min-height: auto; }
+  .main > * { flex-shrink: 0; }
+  .dep-card { min-height: 310px; }
+}
+@media (max-width: 760px) {
+  .app { height: auto; min-height: 100dvh; }
+  html, body, #root, .layout, .main { height: auto; overflow: visible; }
+  .layout { flex-direction: column; }
+  .navbar { height: auto; min-height: 58px; padding: 10px; flex-wrap: wrap; gap: 8px; }
+  .sidebar { width: 100%; max-height: 180px; overflow: auto; }
+  .ch-header, .dep-legend { flex-wrap: wrap; gap: 6px; }
+  .metric-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
